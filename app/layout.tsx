@@ -136,6 +136,8 @@ export default async function RootLayout({
           <SantaMartaMarco datos={prepararDatosSantaMarta(marca, contacto)}>
             {children}
           </SantaMartaMarco>
+          <BannerButton />
+          <BannerModalWrapper />
         </body>
       </html>
     )

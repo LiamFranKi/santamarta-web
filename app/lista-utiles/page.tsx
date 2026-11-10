@@ -52,7 +52,7 @@ export default async function ListaUtilesPage() {
                 Listas por Nivel Educativo
               </h2>
               <div className="w-24 h-1 bg-gradient-to-r from-transparent via-gold-500 to-transparent mx-auto mb-6"></div>
-              <p className="text-lg text-gray-700 max-w-3xl mx-auto leading-relaxed">
+              <p className="sms-centrado text-lg text-gray-700 max-w-3xl mx-auto leading-relaxed">
                 {descargasOn
                   ? 'Descarga la lista de útiles correspondiente al grado de tu hijo. Cada lista incluye todos los materiales necesarios para el año escolar.'
                   : 'Las descargas de listas de útiles están temporalmente desactivadas. Vuelve a consultar más adelante o contáctanos si necesitas información.'}

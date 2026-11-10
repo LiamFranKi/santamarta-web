@@ -3,77 +3,55 @@
 import { useEffect, useState } from 'react'
 import BannerModal from './BannerModal'
 
-interface BannerData {
+interface Aviso {
   activo: boolean
-  tiempoCambio: number
-  imagenes: Array<{
-    id: string
-    ruta: string
-    activo: boolean
-    url?: string
-  }>
+  tiene_imagen: boolean
+  enlace: string
+  updated_at: string | null
 }
 
 export default function BannerModalWrapper() {
-  const [isOpen, setIsOpen] = useState(false)
-  const [hasShown, setHasShown] = useState(false)
-  const [bannerData, setBannerData] = useState<BannerData | null>(null)
+  const [abierto, setAbierto] = useState(false)
+  const [aviso, setAviso] = useState<Aviso | null>(null)
 
-  // Cargar datos del banner
   useEffect(() => {
-    const loadBannerData = async () => {
+    let cancel = false
+    ;(async () => {
       try {
-        const response = await fetch('/api/banner?t=' + Date.now(), { cache: 'no-store' })
-        if (response.ok) {
-          const data = await response.json()
-          setBannerData(data)
-        }
-      } catch (error) {
-        console.error('Error cargando banner:', error)
+        const res = await fetch('/api/aviso-inicio?t=' + Date.now(), { cache: 'no-store' })
+        if (!res.ok) return
+        const data = (await res.json()) as Aviso
+        if (!cancel) setAviso(data)
+      } catch {
+        /* la portada sigue sin el aviso */
       }
-    }
-    loadBannerData()
-  }, [])
-
-  // Verificar si ya se mostró en esta sesión
-  useEffect(() => {
-    const shown = sessionStorage.getItem('banner-shown')
-    if (shown === 'true') {
-      setHasShown(true)
+    })()
+    return () => {
+      cancel = true
     }
   }, [])
 
   useEffect(() => {
-    if (!bannerData) return
+    if (!aviso?.activo || !aviso.tiene_imagen) return
+    const clave = `aviso-inicio:${aviso.updated_at || '1'}`
+    if (sessionStorage.getItem(clave) === '1') return
+    const timer = window.setTimeout(() => {
+      setAbierto(true)
+      sessionStorage.setItem(clave, '1')
+    }, 400)
+    return () => window.clearTimeout(timer)
+  }, [aviso])
 
-    // Solo mostrar si el banner está activo y hay imágenes
-    const imagenesActivas = bannerData.imagenes.filter(img => img.activo)
-    
-    // Si no hay imágenes activas, no mostrar el modal
-    if (imagenesActivas.length === 0) {
-      return
-    }
-    
-    if (bannerData.activo && imagenesActivas.length > 0 && !hasShown) {
-      // Pequeño delay para que la página cargue primero
-      const timer = setTimeout(() => {
-        setIsOpen(true)
-        setHasShown(true)
-        // Guardar en sessionStorage que ya se mostró (solo en esta sesión del navegador)
-        sessionStorage.setItem('banner-shown', 'true')
-      }, 500)
+  if (!aviso?.activo || !aviso.tiene_imagen) return null
 
-      return () => clearTimeout(timer)
-    }
-  }, [bannerData, hasShown])
-
-  if (!bannerData || !bannerData.activo) return null
+  const imagen = `/api/aviso-inicio/imagen?v=${encodeURIComponent(aviso.updated_at || '')}`
 
   return (
     <BannerModal
-      isOpen={isOpen}
-      onClose={() => setIsOpen(false)}
+      isOpen={abierto}
+      onClose={() => setAbierto(false)}
+      imagenUrl={imagen}
+      enlace={aviso.enlace}
     />
   )
 }
-

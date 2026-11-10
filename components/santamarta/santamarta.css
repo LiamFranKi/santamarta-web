@@ -23,6 +23,8 @@
 .sms h1, .sms h2, .sms h3, .sms .sms-serif { font-family: var(--sms-serif) !important; font-weight: 500; letter-spacing: -0.03em; }
 .sms section[id] { scroll-margin-top: 108px; }
 .sms a { color: inherit; text-decoration: none; }
+.sms a.text-white,
+.sms a.text-white:hover { color: #fff; }
 .sms button, .sms select { font: inherit; cursor: pointer; }
 .sms button:focus-visible, .sms a:focus-visible, .sms summary:focus-visible, .sms select:focus-visible {
   outline: 3px solid #b25124; outline-offset: 4px;
@@ -68,6 +70,8 @@
 .sms-drop-k { margin: 6px 10px 2px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
 .sms-drop-panel a { display: block; padding: 8px 10px; border-radius: 8px; font-size: 14px; font-weight: 600; }
 .sms-drop-panel a:hover { background: #e7f0fb; color: var(--navy); }
+.sms-centrado,
+.sms .sms-centrado { text-align: center; }
 .sms-sin-hero > .pt-20 { padding-top: 0; }
 .sms-sin-hero > .pt-20 > section:first-child { display: none; }
 .sms-links a.is-on { color: var(--red); }

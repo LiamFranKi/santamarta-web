@@ -2,7 +2,12 @@ import { existsSync } from 'fs'
 import path from 'path'
 
 function publicRoots(): string[] {
-  const extra = [process.env.WEB_VANGUARD_ROOT, '/home/vanguard/web-vanguard'].filter(Boolean)
+  const extra = [
+    process.env.WEB_SANTAMARTA_ROOT,
+    '/home/vanguard/santamarta-web',
+    process.env.WEB_VANGUARD_ROOT,
+    '/home/vanguard/web-vanguard',
+  ].filter(Boolean)
   return [
     path.join(process.cwd(), 'public'),
     ...extra.map((r) => path.join(String(r), 'public')),

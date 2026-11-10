@@ -1,68 +1,64 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { FiImage } from 'react-icons/fi'
 import BannerModal from './BannerModal'
 
-interface BannerData {
+interface Aviso {
   activo: boolean
-  tiempoCambio: number
-  imagenes: Array<{
-    id: string
-    ruta: string
-    activo: boolean
-    url?: string
-  }>
+  tiene_imagen: boolean
+  enlace: string
+  updated_at: string | null
 }
 
 export default function BannerButton() {
-  const [isModalOpen, setIsModalOpen] = useState(false)
-  const [bannerData, setBannerData] = useState<BannerData | null>(null)
+  const [abierto, setAbierto] = useState(false)
+  const [aviso, setAviso] = useState<Aviso | null>(null)
 
-  // Cargar datos del banner
   useEffect(() => {
-    const loadBannerData = async () => {
+    let cancel = false
+    ;(async () => {
       try {
-        const response = await fetch('/api/banner?t=' + Date.now(), { cache: 'no-store' })
-        if (response.ok) {
-          const data = await response.json()
-          setBannerData(data)
-        }
-      } catch (error) {
-        console.error('Error cargando banner:', error)
+        const res = await fetch('/api/aviso-inicio?t=' + Date.now(), { cache: 'no-store' })
+        if (!res.ok) return
+        const data = (await res.json()) as Aviso
+        if (!cancel) setAviso(data)
+      } catch {
+        /* sin botón */
       }
+    })()
+    return () => {
+      cancel = true
     }
-    loadBannerData()
   }, [])
 
-  // Solo mostrar el botón si el banner está activo y hay imágenes activas
-  if (!bannerData || !bannerData.activo) {
-    return null
-  }
+  if (!aviso?.activo || !aviso.tiene_imagen) return null
 
-  const imagenesActivas = bannerData.imagenes.filter(img => img.activo)
-  if (imagenesActivas.length === 0) {
-    return null
-  }
+  const imagen = `/api/aviso-inicio/imagen?v=${encodeURIComponent(aviso.updated_at || '')}`
 
   return (
     <>
-      {/* Botón flotante del banner - Posicionado arriba del chat */}
       <button
-        onClick={() => setIsModalOpen(true)}
-        className="fixed bottom-24 right-6 z-50 bg-gradient-to-r from-purple-500 to-indigo-600 text-white p-4 rounded-full shadow-2xl hover:from-purple-600 hover:to-indigo-700 transition-all transform hover:scale-110 flex items-center justify-center group"
-        aria-label="Ver banners"
-        title="Ver promociones y ofertas"
+        type="button"
+        onClick={() => setAbierto(true)}
+        className="fixed bottom-[6.35rem] right-6 z-50 flex h-16 w-16 items-center justify-center overflow-hidden rounded-full bg-[#0b3a78] shadow-2xl ring-4 ring-white transition hover:scale-105"
+        aria-label="Ver aviso"
+        title="Ver aviso"
       >
-        <FiImage size={28} className="group-hover:rotate-12 transition-transform" />
+        <img
+          src={imagen}
+          alt=""
+          className="h-full w-full object-cover"
+        />
+        <span className="absolute inset-x-0 bottom-0 bg-[#0b3a78]/90 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
+          Aviso
+        </span>
       </button>
-
-      {/* Modal del banner */}
       <BannerModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
+        isOpen={abierto}
+        onClose={() => setAbierto(false)}
+        imagenUrl={imagen}
+        enlace={aviso.enlace}
       />
     </>
   )
 }
-

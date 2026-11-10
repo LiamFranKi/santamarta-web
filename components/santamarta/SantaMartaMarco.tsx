@@ -37,12 +37,6 @@ export function useSms() {
   return valor
 }
 
-function urlMatricula(intranetUrl: string) {
-  const base = String(intranetUrl || '').replace(/\/+$/, '')
-  if (!base || /vanguardschools/i.test(base)) return 'http://89.117.52.9:8080/matricula_online'
-  return `${base}/matricula_online`
-}
-
 const REDES = [
   { nombre: 'Facebook', href: 'https://www.facebook.com/santamartaschool' },
   { nombre: 'Instagram', href: 'https://www.instagram.com/santamartaschool' },
@@ -171,7 +165,6 @@ export default function SantaMartaMarco({
                   <Link href="/calendarizacion" onClick={cerrarMenu}>{t('navCalendario')}</Link>
                   <Link href="/libro-de-reclamaciones" onClick={cerrarMenu}>{t('reclamaciones')}</Link>
                   <Link href="/sugerencias" onClick={cerrarMenu}>{t('navSugerencias')}</Link>
-                  <a href={urlMatricula(datos.intranetUrl)}>{t('navMatricula')}</a>
                   <div className="sms-drop-k">{t('masColegio')}</div>
                   <Link href="/convenios" onClick={cerrarMenu}>{t('navConvenios')}</Link>
                   <Link href="/trabaja-con-nosotros" onClick={cerrarMenu}>{t('navTrabaja')}</Link>
@@ -206,7 +199,6 @@ export default function SantaMartaMarco({
               <Link href="/lista-utiles">{t('navUtiles')}</Link>
               <Link href="/documentos">{t('navDocumentos')}</Link>
               <Link href="/libro-de-reclamaciones">{t('reclamaciones')}</Link>
-              <a href={urlMatricula(datos.intranetUrl)}>{t('navMatricula')}</a>
               <a href={datos.intranetUrl}>{t('intranetEscolar')}</a>
             </div>
             <div>
