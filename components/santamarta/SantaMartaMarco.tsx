@@ -3,24 +3,9 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Fraunces, Outfit } from 'next/font/google'
 import { COPIA, type ClaveSms, type IdiomaSms } from './copia'
 import type { DatosSantaMarta } from '@/lib/santamarta-datos'
 import './santamarta.css'
-
-const sans = Outfit({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-sms-sans',
-  display: 'swap',
-})
-const serif = Fraunces({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  style: ['normal', 'italic'],
-  variable: '--font-sms-serif',
-  display: 'swap',
-})
 
 type Ctx = {
   lang: IdiomaSms
@@ -29,7 +14,7 @@ type Ctx = {
   datos: DatosSantaMarta
 }
 
-const SmsCtx = createContext<Ctx | null>(null)
+export const SmsCtx = createContext<Ctx | null>(null)
 
 export function useSms() {
   const valor = useContext(SmsCtx)
@@ -112,7 +97,7 @@ export default function SantaMartaMarco({
 
   return (
     <SmsCtx.Provider value={{ lang, setLang, t, datos }}>
-      <div className={`sms ${sans.variable} ${serif.variable}`}>
+      <div className="sms">
         <a className="sms-skip" href="#contenido">{t('skip')}</a>
         <div className="sms-top">
           <div className="sms-wrap">

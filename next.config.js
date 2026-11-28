@@ -1,3 +1,5 @@
+const { PHASE_DEVELOPMENT_SERVER } = require('next/constants')
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -18,6 +20,7 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      { source: '/niveles/secundaria/:path*', destination: '/#niveles', permanent: false },
       {
         source: '/admision-2026',
         destination: '/admision',
@@ -34,5 +37,8 @@ const nextConfig = {
   // ...(process.env.NODE_ENV === 'production' && { output: 'standalone' }),
 }
 
-module.exports = nextConfig
+module.exports = (phase) => ({
+  ...nextConfig,
+  distDir: phase === PHASE_DEVELOPMENT_SERVER ? '.next-dev' : '.next',
+})
 

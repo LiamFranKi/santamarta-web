@@ -1,11 +1,7 @@
-import { redirect } from 'next/navigation'
-import { obtenerAparienciaPublica } from './apariencia'
-
 export async function esBilingue() {
-  const apariencia = await obtenerAparienciaPublica()
-  return apariencia.web === 'bilingue'
+  return true
 }
 
 export async function exigirBilingue() {
-  if (!(await esBilingue())) redirect('/')
+  // Santa Marta is the public identity of this checkout.
 }

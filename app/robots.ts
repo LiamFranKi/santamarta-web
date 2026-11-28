@@ -1,14 +1,9 @@
-import { MetadataRoute } from 'next'
+import type { MetadataRoute } from 'next'
+import { school } from '@/components/santa-premium/settings'
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [
-      {
-        userAgent: '*',
-        allow: '/',
-        disallow: ['/api/', '/app/'],
-      },
-    ],
-    sitemap: 'https://www.vanguardschools.com/sitemap.xml',
+    rules: { userAgent: '*', allow: '/', disallow: ['/api/', '/_backup_web_anterior/'] },
+    sitemap: school.origin + '/sitemap.xml',
   }
 }

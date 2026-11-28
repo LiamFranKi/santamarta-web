@@ -1,48 +1,27 @@
-import { Metadata } from 'next'
+import type { Metadata } from 'next'
 import LibroReclamaciones from '@/components/sections/LibroReclamaciones'
 import PaginaMarco from '@/components/santamarta/PaginaMarco'
+import ComplaintsNotice from '@/components/santa-premium/ComplaintsNotice'
 import { obtenerInstitucionPublica } from '@/lib/institucion-publica'
-import { esBilingue } from '@/lib/sms'
 
 export const dynamic = 'force-dynamic'
-export const revalidate = 0
-
-export async function generateMetadata(): Promise<Metadata> {
-  const inst = await obtenerInstitucionPublica()
-  const marca = inst.nombreComercial || inst.razonSocial || 'Colegio'
-  return {
-    title: 'Libro de Reclamaciones',
-    description: `Libro de reclamaciones virtual de ${marca}. Registre su reclamo o queja de forma formal.`,
-  }
+export const metadata: Metadata = {
+  title: 'Libro de Reclamaciones | Santa Marta School',
+  description: 'Canal institucional del Libro de Reclamaciones de Santa Marta School.',
 }
 
 export default async function LibroDeReclamacionesPage() {
-  const inst = await obtenerInstitucionPublica()
-  const marca = inst.nombreComercial || inst.razonSocial
+  const institution = await obtenerInstitucionPublica()
+  if (!/santa\s*marta/i.test(institution.nombreComercial) || !institution.ruc || !/@santamartaschool\.edu\.pe$/i.test(institution.email)) {
+    return <ComplaintsNotice />
+  }
 
-  const cuerpo = (
-    <div className="pt-20">
-      <section className="bg-gradient-to-br from-slate-800 via-slate-900 to-primary-900 text-white py-14">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <p className="text-xs uppercase tracking-[0.2em] text-white/60 mb-3">
-              Código de Protección y Defensa del Consumidor
-            </p>
-            <h1 className="text-4xl md:text-5xl font-bold mb-3">
-              Libro de Reclamaciones
-            </h1>
-            <p className="text-lg md:text-xl text-white/90">{marca}</p>
-            <p className="mt-2 text-sm text-white/65">
-              {inst.razonSocial}
-              {inst.ruc ? ` · RUC ${inst.ruc}` : ''}
-            </p>
-          </div>
-        </div>
+  return (
+    <PaginaMarco kicker="pRecK" titulo="pRecT" texto="pRecP">
+      <section className="sm-wrap sm-content">
+        <p>{institution.razonSocial} · RUC {institution.ruc}</p>
+        <LibroReclamaciones />
       </section>
-
-      <LibroReclamaciones />
-    </div>
+    </PaginaMarco>
   )
-  if (!(await esBilingue())) return cuerpo
-  return <PaginaMarco kicker="pRecK" titulo="pRecT" texto="pRecP">{cuerpo}</PaginaMarco>
 }
