@@ -263,6 +263,8 @@ html[data-sms-theme="night"] { background-color: #031023; }
     color: #fff;
   }
   .sm-night .sm-links > .sm-mobile-intranet { background: #26649e; }
+  .sm-links > .sm-mobile-intranet:is(:hover, :focus-visible) { background: #0f3d6e; color: #fff; }
+  .sm-night .sm-links > .sm-mobile-intranet:is(:hover, :focus-visible) { background: #3278b5; }
   .sm-hero { display: flex; flex-direction: column; align-items: stretch; min-height: 0; padding: 0 0 16px; background: linear-gradient(150deg,#f3f9ff,#c9e5ff); color: var(--text); }
   .sm-night .sm-hero { background: linear-gradient(150deg,#06162d,#0a3761); }
   .sm-hero-media { position: relative; z-index: 0; }
