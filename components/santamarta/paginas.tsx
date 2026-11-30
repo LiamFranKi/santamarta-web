@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useState } from 'react'
 import { EQUIPO, RETRATOS } from './copia'
 import { useSms } from './SantaMartaMarco'
+import { copy } from '@/components/santa-premium/copy'
 
 function Cabecera({ kicker, titulo, children }: { kicker: string; titulo: ReactNode; children?: ReactNode }) {
   const { t } = useSms()
@@ -19,7 +20,8 @@ function Cabecera({ kicker, titulo, children }: { kicker: string; titulo: ReactN
 }
 
 export function PaginaNosotros() {
-  const { t } = useSms()
+  const { t, lang } = useSms()
+  const services = copy[lang].features
   return (
     <article className="sms-pagina">
       <Cabecera kicker={t('dColegioK')} titulo={<>{t('nos1')}<br />{t('nos2')} <em>{t('nos3')}</em></>}>
@@ -30,6 +32,8 @@ export function PaginaNosotros() {
         <section><h2>{t('mision')}</h2><p>{t('misionP')}</p></section>
         <section><h2>{t('vision')}</h2><p>{t('visionP')}</p></section>
         <section><h2>{t('valores')}</h2><p>{t('valoresP')}</p></section>
+        <section id="psicologia"><h2>{services[2][0]}</h2><p>{services[2][1]}</p></section>
+        <section id="familias"><h2>{services[3][0]}</h2><p>{services[3][1]}</p></section>
       </div>
       <div className="sms-wrap sms-pagina-cta">
         <Link className="sms-btn" href="/admision">{t('consultar')} <i>↗</i></Link>

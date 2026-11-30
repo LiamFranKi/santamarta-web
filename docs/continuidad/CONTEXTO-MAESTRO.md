@@ -20,3 +20,7 @@ El último commit al recuperar el proyecto fue `ce25536`. El árbol de trabajo y
 - [Santa Marta School](https://santamartaschool.edu.pe/es/inicio/)
 - [Vanguard Schools](https://vanguardschools.com/) como referencia de estructura y funcionamiento.
 
+
+## 30 de noviembre de 2026 — Premium V2
+
+La institución aprobó las referencias día y noche con azul institucional, llamadas amarillas, acentos verdes y rojos, fotografías amplias y dock móvil. Next.js, React, TypeScript, traducciones centralizadas y el marco institucional siguen siendo la base. La aceptación visual de la implementación está pendiente.

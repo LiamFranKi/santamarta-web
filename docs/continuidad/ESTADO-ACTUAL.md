@@ -12,3 +12,7 @@
 `Nuestras instalaciones` muestra Vida escolar a toda altura junto a dos filas equilibradas de Cómputo y Ballet. Alimentación continúa en las páginas de niveles.
 - Portada móvil. Imagen panorámica completa seguida del mensaje y los botones. En escritorio, el texto continúa sobre la fotografía, con el encuadre anclado a la derecha para proteger a ambos estudiantes.
 - La foto de Inicio ocupa toda la parte superior en móvil. La navegación flota sobre la imagen con esquinas redondeadas. El desplegable tiene iconos por opción y contiene el enlace Intranet.
+
+## Premium V2
+
+Portada activa en español e inglés con banner, cinco tarjetas institucionales, niveles, vida escolar, noticias, contacto, formulario de admisión y preguntas frecuentes. Las páginas interiores conservan sus rutas y comparten cabecera, pie, temas y dock. La URL local prevista es http://127.0.0.1:3028/.

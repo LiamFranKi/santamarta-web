@@ -3,7 +3,7 @@ import './globals.css'
 import PremiumFrame from '@/components/santa-premium/PremiumFrame'
 import { school } from '@/components/santa-premium/settings'
 
-export const viewport: Viewport = { width: 'device-width', initialScale: 1 }
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover' }
 export const metadata: Metadata = {
   metadataBase: new URL(school.origin),
   title: school.name,

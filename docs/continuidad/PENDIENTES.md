@@ -5,3 +5,9 @@
 3. Auditar la traducción de páginas interiores y formularios heredados, incluidos sus metadatos. Portada y niveles ya usan el selector bilingüe.
 4. Incorporar los enlaces oficiales de términos y privacidad cuando estén disponibles. Verificar el Libro de Reclamaciones y los envíos conectados cuando el entorno autorizado cuente con la configuración institucional.
 
+
+## Prioridades tras implementar la portada V2
+
+1. Revisión visual del usuario en escritorio y móvil.
+2. Refinamiento progresivo de páginas interiores y auditoría de textos heredados, incluido el contenido externo enlazado.
+3. Integración futura de noticias y eventos mediante la intranet. Por ahora el bloque enlaza al canal institucional.

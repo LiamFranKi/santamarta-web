@@ -17,6 +17,7 @@ const nextConfig = {
   // Compilación más rápida en desarrollo
   experimental: {
     optimizeCss: false,
+    outputFileTracingExcludes: { '/*': ['./_backup_web_anterior/**/*', './_backup_web_premium_v1/**/*'] },
   },
   async redirects() {
     return [

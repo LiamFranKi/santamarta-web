@@ -7,7 +7,9 @@ import { COPIA } from '@/components/santamarta/copia'
 import { SmsCtx } from '@/components/santamarta/SantaMartaMarco'
 import { copy, type Language } from './copy'
 import { school } from './settings'
+import MobileDock from './MobileDock'
 import './premium.css'
+import './premium-v2.css'
 
 const levelIds = ['inicial', 'primaria']
 const legacyData = {
@@ -141,6 +143,7 @@ export default function PremiumFrame({ children }: { children: React.ReactNode }
               <div>{school.social.map(([label, url]) => <a key={label} href={url} target="_blank" rel="noreferrer">{label}</a>)}</div>
             </div>
           </footer>
+          <MobileDock home={base} lang={lang} />
         </div>
       </SmsCtx.Provider>
     </PremiumContext.Provider>

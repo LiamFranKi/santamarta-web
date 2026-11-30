@@ -54,3 +54,10 @@
 - La cabecera acompaña el desplazamiento en móvil y escritorio. En Inicio, escritorio conserva el tratamiento sobre el banner y al bajar cambia a una barra azul redondeada.
 - Los anclajes reservan espacio para que la cabecera flotante no cubra el contenido de destino.
 - Archivos. `PremiumFrame.tsx` y `premium.css`.
+
+## 30 de noviembre de 2026 — Premium V2
+
+- Respaldo recuperable en `_backup_web_premium_v1` verificado con SHA-256 para los 238 archivos copiados. El respaldo anterior permanece intacto.
+- Portada renovada en `PremiumHome.tsx` y `premium-v2.css`, dock en `MobileDock.tsx`, y textos y recursos centralizados en `copy.ts` y `settings.ts`.
+- Backend, contratos API, rutas y datos institucionales preservados. Revisión visual por el usuario pendiente.
+- Verificación. La compilación de producción concluyó tras tolerar temporalmente EPERM de mkdir solo cuando el directorio ya existía. Se verificaron las salidas ES/EN, rutas, recursos y estilos del dock. El entorno bloqueó la apertura de 3028 con EACCES.

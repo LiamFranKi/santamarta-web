@@ -1,19 +1,25 @@
 'use client'
 
 import { useState, type FormEvent } from 'react'
-import { FiArrowRight, FiBook, FiBookOpen, FiCalendar, FiEdit3, FiFileText, FiHeart, FiMail, FiPhone, FiPlayCircle, FiSend, FiStar, FiUser, FiUsers } from 'react-icons/fi'
+import { FiArrowRight, FiBookOpen, FiBox, FiCalendar, FiFileText, FiGlobe, FiGrid, FiHeart, FiTool, FiMail, FiMonitor, FiMusic, FiPhone, FiPlayCircle, FiSend, FiUser, FiUsers } from 'react-icons/fi'
 import { copy } from './copy'
 import { levelPhotos, school } from './settings'
 import { usePremium } from './PremiumFrame'
 
-const features = [FiStar, FiUsers, FiHeart, FiBookOpen]
-const levels = [
-  { id: 'inicial', icon: FiBook, detail: levelPhotos.juegos },
-  { id: 'primaria', icon: FiBookOpen, detail: levelPhotos.primariaDetail },
-] as const
+const features = [
+  { icon: FiBookOpen, href: '/nosotros' },
+  { icon: FiUsers, href: '/equipo' },
+  { icon: FiHeart, href: '/nosotros#psicologia' },
+  { icon: FiUsers, href: '/nosotros#familias' },
+  { icon: FiGlobe, href: '/niveles/primaria' },
+  { icon: FiTool, href: '/vida' },
+]
+const levels = [{ id: 'inicial', icon: FiGrid }, { id: 'primaria', icon: FiBookOpen }]
 const activities = [
-  { image: levelPhotos.computo, es: 'Cómputo', en: 'Computing' },
-  { image: levelPhotos.ballet, es: 'Ballet', en: 'Ballet' },
+  { image: levelPhotos.computo, icon: FiMonitor },
+  { image: levelPhotos.ballet, icon: FiMusic },
+  { image: levelPhotos.juegos, icon: FiBox },
+  { image: school.schoolLife, icon: FiUsers },
 ]
 const fields = [
   { name: 'name', type: 'text', autocomplete: 'name', icon: FiUser },
@@ -93,89 +99,75 @@ function InformationForm() {
 
 export default function PremiumHome() {
   const { lang, night } = usePremium()
+  const banner = night ? school.night : school.day
   const t = copy[lang]
   return (
     <>
-      <section className="sm-hero" id="inicio" aria-labelledby="sm-title">
+      <section className="sm-hero sm-v2-hero" id="inicio" aria-labelledby="sm-title">
         <div className="sm-hero-media" aria-hidden="true">
           <picture>
-            <source media="(max-width: 760px)" width={1024} height={764} srcSet={night ? school.mobileNight : school.mobileDay} />
-            <img src={night ? school.night : school.day} width={1536} height={508} alt="" fetchPriority="high" />
+            <img src={banner} width={1536} height={508} alt="" fetchPriority="high" />
           </picture>
         </div>
+        <span className="sm-v2-ribbons" aria-hidden="true" />
         <div className="sm-wrap sm-hero-inner">
           <div className="sm-hero-copy">
             <p className="sm-kicker">{t.kicker}</p>
             <h1 id="sm-title">{t.hero[0]}<br />{t.hero[1]} <em>{t.hero[2]}</em></h1>
             <p className="sm-lead">{t.lead}</p>
             <div className="sm-actions">
-              <a className="sm-button sm-primary" href="#admision"><FiEdit3 aria-hidden /> {t.admission} <FiArrowRight aria-hidden /></a>
+              <a className="sm-button sm-primary" href="#admision"><FiSend aria-hidden /> {t.admission} <FiArrowRight aria-hidden /></a>
               <a className="sm-button sm-secondary" href="#nosotros"><FiPlayCircle aria-hidden /> {t.discover}</a>
             </div>
           </div>
         </div>
       </section>
 
-      <div className="sm-wrap sm-content">
-        <div className="sm-intro">
-          <section className="sm-why" id="nosotros" aria-labelledby="sm-why-title">
-            <h2 id="sm-why-title">{t.why}</h2>
-            <p>{t.whyText}</p>
-            <div className="sm-feature-grid">
-              {features.map((Icon, i) => <article key={i} className={'sm-panel sm-feature sm-tone-' + i}>
-                <span className="sm-icon"><Icon aria-hidden /></span>
-                <h3>{t.features[i][0]}</h3>
-                <p>{t.features[i][1]}</p>
-              </article>)}
-            </div>
-          </section>
-          <InformationForm />
-        </div>
-
-        <div className="sm-content-grid">
-          <section className="sm-panel sm-module sm-levels" id="niveles" aria-labelledby="sm-levels-title">
+      <div className="sm-wrap sm-v2-content">
+        <section className="sm-v2-features" id="nosotros" aria-label={t.why}>
+          {[...t.features, t.bilingual, t.workshops].map(([title, description], index) => {
+            const { icon: Icon, href } = features[index]
+            return (
+              <a key={href} className={'sm-v2-feature sm-v2-tone-' + index} href={href}>
+                <Icon className="sm-v2-feature-icon" aria-hidden />
+                <div><h2>{title}</h2><p>{description}</p></div>
+                <FiArrowRight className="sm-v2-arrow" aria-hidden />
+              </a>
+            )
+          })}
+        </section>
+        <div className="sm-v2-showcase">
+          <section className="sm-v2-levels" id="niveles" aria-labelledby="sm-levels-title">
             <h2 id="sm-levels-title">{t.levelsTitle}</h2>
-            <div className="sm-level-grid">{levels.map(({ id, icon: Icon, detail }, i) => {
-              const level = t.levels[i]
-              return (
-                <article className={'sm-level-card sm-level-' + i} key={id} id={id}>
-                  <div className="sm-level-montage">
-                    <img className="sm-level-photo" src={levelPhotos[id]} alt="" loading="lazy" />
-                    <img className="sm-level-detail" src={detail} alt="" loading="lazy" />
-                  </div>
-                  <div className="sm-level-copy">
-                    <p className="sm-level-range"><Icon aria-hidden /> {level.range}</p>
-                    <h3>{level.title}</h3>
-                    <p>{level.description}</p>
-                    <ul>{level.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>
-                    <a className="sm-level-link" href={'/niveles/' + id}>{level.explore} <FiArrowRight aria-hidden /></a>
-                  </div>
-                </article>
-              )
-            })}
+            <p>{t.levelsIntro}</p>
+            {levels.map(({ id, icon: Icon }, index) => (
+              <a key={id} href={'/niveles/' + id}><Icon aria-hidden />{t.levels[index].name}<FiArrowRight className="sm-v2-arrow" aria-hidden /></a>
+            ))}
+          </section>
+          <section className="sm-v2-life" aria-labelledby="sm-life-title">
+            <h2 id="sm-life-title">{t.facilities}</h2>
+            <div className="sm-v2-photos">
+              {activities.map(({ image, icon: Icon }, index) => (
+                <figure key={image}>
+                  <img src={image} alt="" loading="lazy" />
+                  <figcaption><Icon aria-hidden />{t.activities[index]}</figcaption>
+                </figure>
+              ))}
             </div>
           </section>
-          <section className="sm-panel sm-module sm-facilities" aria-labelledby="sm-facilities-title">
-            <h2 id="sm-facilities-title">{t.facilities}</h2>
-            <div className="sm-photo-grid sm-school-gallery">
-              <figure className="sm-school-life">
-                <img src={school.schoolLife} alt="" loading="lazy" />
-                <figcaption>{t.schoolLife}</figcaption>
-              </figure>
-              <div className="sm-activity-photos">
-                {activities.map((activity) => (
-                  <figure key={activity.image}>
-                    <img src={activity.image} alt="" loading="lazy" />
-                    <figcaption>{activity[lang]}</figcaption>
-                  </figure>
-                ))}
-              </div>
-            </div>
-          </section>
-          <section className="sm-panel sm-module">
-            <h2>{t.news}</h2>
-            <div className="sm-news"><FiCalendar aria-hidden /><div><p>{t.updates}</p><a className="sm-text-link" href={school.social[0][1]}>{t.channels} <FiArrowRight aria-hidden /></a></div></div>
-          </section>
+        </div>
+        <div className="sm-v2-callouts">
+          <a className="sm-v2-callout sm-v2-news" href={school.social[0][1]}>
+            <div><FiCalendar aria-hidden /><h2>{t.news}</h2><p>{t.updates}</p><FiArrowRight className="sm-v2-arrow" aria-hidden /></div>
+            <img src={school.schoolLife} alt="" loading="lazy" />
+          </a>
+          <a className="sm-v2-callout sm-v2-contact" href="#contacto">
+            <div><FiMail aria-hidden /><h2>{t.nav[3]}</h2><p>{t.contactIntro}</p><FiArrowRight className="sm-v2-arrow" aria-hidden /></div>
+            <img src={levelPhotos.primaria} alt="" loading="lazy" />
+          </a>
+        </div>
+        <div className="sm-v2-resources">
+          <InformationForm />
           <section className="sm-panel sm-module sm-faq" id="preguntas-frecuentes">
             <h2>{t.faq}</h2>
             {t.questions.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}
@@ -185,4 +177,3 @@ export default function PremiumHome() {
     </>
   )
 }
-
