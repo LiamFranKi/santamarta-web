@@ -15,7 +15,7 @@ export const school = {
   email: 'iep@santamartaschool.edu.pe',
   phones: ['936 376 978', '975 284 106', '993 779 369'],
   whatsapp: '51975284106',
-  intranet: process.env.NEXT_PUBLIC_SMS_INTRANET_URL || 'http://89.117.52.9:8080/login',
+  intranet: process.env.NEXT_PUBLIC_SMS_INTRANET_URL || 'https://intranet.santamartaschool.online/login',
   admission: 'https://santamartaschool8.systeme.io/matricula',
   official: origin + '/',
   primary: origin + '/niveles/primaria',

@@ -57,7 +57,7 @@ export function prepararDatosSantaMarta(marca: MarcaPublica, contacto: ContactoI
     : contacto.correo
   const intranetGuardada = marca.intranetUrl.trim()
   const intranetUrl = /vanguardschools/i.test(intranetGuardada)
-    ? 'http://89.117.52.9:8080/'
+    ? 'https://intranet.santamartaschool.online/'
     : intranetGuardada
   const telefonos = numeros.map((d) => ({
     digitos: d,
