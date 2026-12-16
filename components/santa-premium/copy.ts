@@ -18,7 +18,7 @@ export const copy = {
     ],
     levelsTitle: 'Niveles', levelsIntro: 'Acompañamos cada etapa de su desarrollo.',
     workshops: ['Talleres', 'Robótica y Taekwondo.'],
-    bilingual: ['Educación bilingüe', 'Inglés y español para comunicarse con confianza.'],
+    bilingual: ['Educación bilingüe', '10 horas semanales de inglés en Primaria.'],
     activities: ['Cómputo', 'Ballet', 'Aprendizaje en acción', 'Vida escolar'],
     quickNav: 'Accesos rápidos', admissionShort: 'Admisión', contactIntro: 'Estamos aquí para ayudarte.',
     levels: [
@@ -36,6 +36,8 @@ export const copy = {
     message: 'Hola, quisiera información sobre Admisión 2027 de Santa Marta School.',
     faq: 'Preguntas frecuentes',
     questions: [
+      ['¿Qué talleres se ofrecen?', 'Inicial: Edubótika, ballet, taekwondo y minichef. Primaria: Edubótika, canto, música, computación, cultura general, baile contemporáneo y oratoria. Se realizan dentro del horario regular de clases.'],
+      ['¿Cómo se distribuyen las horas de inglés en Primaria?', 'Son 10 horas por semana: Grammar (4), Science (3), Conversation (2) y preparación Cambridge (1).'],
       ['¿Qué niveles ofrece el colegio?', 'Santa Marta School ofrece Educación Inicial y Educación Primaria.'],
       ['¿Dónde consulto por vacantes?', 'Puedes consultar al equipo de Admisión 2027 a través del formulario oficial o por WhatsApp.'],
     ],
@@ -62,7 +64,7 @@ export const copy = {
     ],
     levelsTitle: 'School levels', levelsIntro: 'We support every stage of their development.',
     workshops: ['Workshops', 'Robotics and Taekwondo.'],
-    bilingual: ['Bilingual education', 'English and Spanish for confident communication.'],
+    bilingual: ['Bilingual education', '10 hours of English each week in Primary.'],
     activities: ['Computing', 'Ballet', 'Learning in action', 'School life'],
     quickNav: 'Quick links', admissionShort: 'Admissions', contactIntro: 'We are here to help.',
     levels: [
@@ -80,6 +82,8 @@ export const copy = {
     message: 'Hello, I would like information about 2027 Admissions at Santa Marta School.',
     faq: 'Frequently asked questions',
     questions: [
+      ['What workshops are available?', 'Preschool: Edubótika, ballet, taekwondo and mini chef. Primary: Edubótika, singing, music, computing, general knowledge, contemporary dance and public speaking. Workshops take place during regular school hours.'],
+      ['How are English hours allocated in Primary?', 'There are 10 hours per week: Grammar (4), Science (3), Conversation (2) and Cambridge preparation (1).'],
       ['Which levels does the school offer?', 'Santa Marta School offers preschool and primary education.'],
       ['How can I ask about places?', 'Contact the 2027 Admissions team through the official form or on WhatsApp.'],
     ],
