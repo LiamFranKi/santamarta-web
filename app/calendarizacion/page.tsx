@@ -36,6 +36,6 @@ export default async function CalendarizacionPage() {
     </div>
   )
   if (!(await esBilingue())) return cuerpo
-  return <PaginaMarco kicker="pCalK" titulo="pCalT" texto="pCalP">{cuerpo}</PaginaMarco>
+  return <PaginaMarco kicker="pCalK" titulo="pCalT" texto="pCalP" encabezadoSimple>{cuerpo}</PaginaMarco>
 }
 

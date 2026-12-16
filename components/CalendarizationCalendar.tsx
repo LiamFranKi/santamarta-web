@@ -156,14 +156,19 @@ export default function CalendarizationCalendar() {
       {!loaded && (
         <p className="text-center text-gray-500 mb-4 text-sm">Cargando calendarización…</p>
       )}
+      {loaded && !Object.values(mesesData).some((mes) => mes.eventos?.length) && (
+        <p className="text-center text-gray-600 mb-4 text-sm">
+          La intranet todavía no tiene fechas publicadas en la calendarización.
+        </p>
+      )}
 
       <div className="flex items-center justify-between mb-6">
         <button
           onClick={() => navegarMes('anterior')}
           disabled={mesActual === 3}
-          className={`p-2 rounded-lg transition-all ${
+          className={`cal-nav p-2 rounded-lg transition-all ${
             mesActual === 3
-              ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
+              ? 'cal-nav--off bg-gray-100 text-gray-400 cursor-not-allowed'
               : 'bg-primary-100 text-primary-700 hover:bg-primary-200'
           }`}
         >
@@ -177,9 +182,9 @@ export default function CalendarizationCalendar() {
         <button
           onClick={() => navegarMes('siguiente')}
           disabled={mesActual === 12}
-          className={`p-2 rounded-lg transition-all ${
+          className={`cal-nav p-2 rounded-lg transition-all ${
             mesActual === 12
-              ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
+              ? 'cal-nav--off bg-gray-100 text-gray-400 cursor-not-allowed'
               : 'bg-primary-100 text-primary-700 hover:bg-primary-200'
           }`}
         >
@@ -192,9 +197,9 @@ export default function CalendarizationCalendar() {
           <button
             key={mes}
             onClick={() => setMesActual(mes)}
-            className={`px-3 py-1 rounded-lg text-sm font-medium transition-all ${
+            className={`cal-chip px-3 py-1 rounded-lg text-sm font-medium transition-all ${
               mesActual === mes
-                ? 'bg-primary-600 text-white'
+                ? 'cal-chip--on bg-primary-600 text-white'
                 : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
             }`}
           >

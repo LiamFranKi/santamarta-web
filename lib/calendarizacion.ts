@@ -1,5 +1,3 @@
-import fs from 'fs'
-import path from 'path'
 import { RowDataPacket } from 'mysql2/promise'
 import { getPool } from '@/lib/db'
 
@@ -39,29 +37,15 @@ const NOMBRES_MES: Record<number, string> = {
   12: 'Diciembre',
 }
 
-function loadJsonFallback(anioPreferido?: number): CalendarizacionData {
-  try {
-    const configPath = path.join(process.cwd(), 'config', 'calendarizacion.json')
-    const raw = JSON.parse(fs.readFileSync(configPath, 'utf8')) as {
-      año?: number
-      anio?: number
-      meses: Record<string, CalMesData>
-    }
-    return {
-      año: anioPreferido || raw.año || raw.anio || 2026,
-      meses: raw.meses || {},
-      source: 'fallback',
-    }
-  } catch {
-    return { año: anioPreferido || 2026, meses: {}, source: 'fallback' }
-  }
+function calendarioVacio(anio?: number, source: CalendarizacionData['source'] = 'fallback'): CalendarizacionData {
+  return { año: anio || 2026, meses: {}, source }
 }
 
 export async function getCalendarizacion(
   anio?: number
 ): Promise<CalendarizacionData> {
   const db = getPool()
-  if (!db) return loadJsonFallback(anio)
+  if (!db) return calendarioVacio(anio)
 
   try {
     let year = anio
@@ -71,10 +55,7 @@ export async function getCalendarizacion(
       )
       year = yearRows?.[0]?.anio ? Number(yearRows[0].anio) : undefined
     }
-    if (!year) {
-      const fallback = loadJsonFallback()
-      year = fallback.año
-    }
+    if (!year) year = 2026
 
     const [evRows] = await db.execute<RowDataPacket[]>(
       `SELECT mes, tipo, color, color_texto, dia, rango_inicio, rango_fin, texto, orden
@@ -85,8 +66,7 @@ export async function getCalendarizacion(
     )
 
     if (!evRows || evRows.length === 0) {
-      const fb = loadJsonFallback(year)
-      return { ...fb, año: year }
+      return calendarioVacio(year, 'mysql')
     }
 
     const meses: Record<string, CalMesData> = {}
@@ -144,6 +124,6 @@ export async function getCalendarizacion(
     }
   } catch (error) {
     console.error('[calendarizacion] MySQL:', error)
-    return loadJsonFallback(anio)
+    return calendarioVacio(anio)
   }
 }

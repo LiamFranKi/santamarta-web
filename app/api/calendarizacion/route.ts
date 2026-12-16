@@ -6,7 +6,7 @@ export const revalidate = 0
 
 /**
  * GET /api/calendarizacion?anio=2026
- * Mismo shape que config/calendarizacion.json (+ source, conceptos opcionales).
+ * Lee los eventos publicados en la intranet de Santa Marta.
  */
 export async function GET(request: NextRequest) {
   try {

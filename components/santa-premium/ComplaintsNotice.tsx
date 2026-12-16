@@ -1,11 +1,11 @@
 'use client'
 
 import { copy } from './copy'
-import { usePremium } from './PremiumFrame'
+import { useSms } from '@/components/santamarta/SantaMartaMarco'
 import { school } from './settings'
 
 export default function ComplaintsNotice() {
-  const { lang } = usePremium()
+  const { lang } = useSms()
   const t = copy[lang]
   return (
     <section className="sm-wrap sm-content">

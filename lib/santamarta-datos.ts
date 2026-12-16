@@ -68,7 +68,7 @@ export function prepararDatosSantaMarta(marca: MarcaPublica, contacto: ContactoI
   return {
     nombre: marca.nombre,
     marca: marcaVisible,
-    logo: marca.propia && marca.logo.startsWith('/api/') ? marca.logo : '/santa-marta/logo.png',
+    logo: marca.propia && marca.logo.startsWith('/api/') ? marca.logo : '/santa-marta/propuesta/logo.png',
     intranetUrl,
     telefonos,
     whatsapp: `51${telefonos[0].digitos}`,

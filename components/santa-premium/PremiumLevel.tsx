@@ -3,7 +3,7 @@
 import { FiBookOpen, FiMonitor, FiMusic, FiSmile } from 'react-icons/fi'
 import { COPIA } from '@/components/santamarta/copia'
 import { copy } from './copy'
-import { usePremium } from './PremiumFrame'
+import { useSms } from '@/components/santamarta/SantaMartaMarco'
 import { levelPhotos } from './settings'
 
 const levels = {
@@ -29,7 +29,7 @@ const labels = {
 }
 
 export default function PremiumLevel({ level }: { level: keyof typeof levels }) {
-  const { lang } = usePremium()
+  const { lang } = useSms()
   const t = COPIA[lang]
   const home = copy[lang]
   const content = levels[level]
