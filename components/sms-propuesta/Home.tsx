@@ -6,7 +6,7 @@ import { T, usePropuesta } from './Frame'
 import { Icon } from './Icons'
 import {
   COMUNICADOS_RESPALDO, EVENTOS_RESPALDO, FAQ_SMS_2027, NOTICIAS_RESPALDO, txt,
-  type EventoAgenda,
+  type Comunicado, type EventoAgenda,
 } from './data'
 import type { FaqItem } from '@/lib/faqs'
 
