@@ -5,8 +5,8 @@ import { ASSETS, EN, JS } from './copy'
 import { T, usePropuesta } from './Frame'
 import { Icon } from './Icons'
 import {
-  COMUNICADOS_RESPALDO, EVENTOS_RESPALDO, NOTICIAS_RESPALDO, txt,
-  type Comunicado, type EventoAgenda,
+  COMUNICADOS_RESPALDO, EVENTOS_RESPALDO, FAQ_SMS_2027, NOTICIAS_RESPALDO, txt,
+  type EventoAgenda,
 } from './data'
 import type { FaqItem } from '@/lib/faqs'
 
@@ -32,18 +32,7 @@ function fmt(s: string, lang: 'es' | 'en', opts: Intl.DateTimeFormatOptions) {
   return parseDate(s).toLocaleDateString(JS[lang].locale, opts)
 }
 
-const FAQ_RESPALDO = [
-  ['q1', 'a1', '¿Qué niveles ofrece el colegio?', 'Inicial (3, 4 y 5 años) y Primaria (1.º a 6.º grado).'],
-  ['q2', 'a2', '¿Cuál es el horario de clases?', 'Inicial 3 años: ingreso de 7:30 a 8:00 a. m. y salida 12:40 p. m. Inicial 4 y 5 años: ingreso de 7:30 a 8:00 a. m. y salida 1:15 p. m. Primaria: ingreso de 7:20 a 7:35 a. m. y salida 2:20 p. m.'],
-  ['q3', 'a3', '¿Cuántas horas de inglés tienen?', 'En Primaria, 10 horas semanales: Grammar (4), Science (3), Conversation (2) y preparación Cambridge (1).'],
-  ['q4', 'a4', '¿Los talleres tienen costo adicional?', 'No. En Inicial: Edubótika, ballet, TKD y minichef. En Primaria: Edubótika, canto, música, computación, cultura general, baile contemporáneo y oratoria.'],
-  ['q5', 'a5', '¿Cuántos alumnos hay por aula?', 'Entre 25 y 28. En Inicial, cada aula trabaja con una maestra y una asistenta.'],
-  ['q6', 'a6', '¿Cuentan con psicóloga?', 'Sí, el colegio cuenta con psicóloga que acompaña a estudiantes y familias.'],
-  ['q7', 'a7', '¿Hay cuotas extraordinarias o descuentos?', 'No cobramos cuotas extraordinarias. Desde el segundo hermano hay un descuento de S/ 20.'],
-  ['q8', 'a8', '¿Cómo es el proceso de admisión 2027?', '1) Evaluación psicológica. 2) Cédula de admisión en la web. 3) Te enviamos el enlace de matrícula.'],
-] as const
-
-export default function Home({ faqs, eventos, agendaDesdeIntranet, datos }: HomeProps) {
+export default function Home({ eventos, agendaDesdeIntranet, datos }: HomeProps) {
   const { lang } = usePropuesta()
   const js = JS[lang]
   const [filtro, setFiltro] = useState<'todos' | 'inicial' | 'primaria'>('todos')
@@ -58,9 +47,10 @@ export default function Home({ faqs, eventos, agendaDesdeIntranet, datos }: Home
     [comunicados, filtro],
   )
   const destacado = comunicados.find((c) => c.destacado)
-  const faqsVista = faqs.length
-    ? faqs.map((f) => ({ q: f.pregunta, a: f.respuesta }))
-    : FAQ_RESPALDO.map(([qk, ak, q, a]) => ({ q: lang === 'en' ? EN[qk] : q, a: lang === 'en' ? EN[ak] : a }))
+  const faqsVista = FAQ_SMS_2027.map((item) => ({
+    q: txt(item.pregunta, lang),
+    a: txt(item.respuesta, lang),
+  }))
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -155,7 +145,7 @@ export default function Home({ faqs, eventos, agendaDesdeIntranet, datos }: Home
             </ul>
           </div>
           <figure className="about__media">
-            <img src={ASSETS + '/real/nosotros-alumnos-aula.jpg'} alt={lang === 'en' ? EN['about.alt'] : 'Alumnos de Primaria trabajando en sus carpetas frente a la pizarra digital del aula'} width={1600} height={1200} />
+            <img src={ASSETS + '/real/nosotros-alumnos-aula.jpg'} alt={lang === 'en' ? EN['about.alt'] : 'Alumnos de Primaria con el buzo del colegio participando en clase frente a la pizarra digital'} width={819} height={1024} style={{ objectPosition: 'center 42%' }} />
             <figcaption className="badge-float">
               <span className="badge-float__icon"><Icon id="i-globe" /></span>
               <span><b><T k="about.badge">Preparación Cambridge</T></b><small><T k="about.badgeSub">dentro del plan de inglés de Primaria</T></small></span>
@@ -202,7 +192,7 @@ export default function Home({ faqs, eventos, agendaDesdeIntranet, datos }: Home
               </div>
             </article>
             <article className="level level--pri" id="nivel-primaria">
-              <div className="level__media"><img src={ASSETS + '/real/primaria-aula.jpg'} alt={lang === 'en' ? EN['lvl.pri.alt'] : 'Alumnos de Primaria con el buzo del colegio trabajando en su aula'} width={1600} height={1200} style={{ objectPosition: 'center 60%' }} /><span className="level__age"><T k="lvl.pri.range">1.º a 6.º grado</T></span></div>
+              <div className="level__media"><img src={ASSETS + '/real/primaria-aula.jpg'} alt={lang === 'en' ? EN['lvl.pri.alt'] : 'Alumnos de Primaria armando y explorando con bloques en el aula'} width={1024} height={935} style={{ objectPosition: 'center 45%' }} /><span className="level__age"><T k="lvl.pri.range">1.º a 6.º grado</T></span></div>
               <div className="level__body">
                 <h3><T k="lvl.pri.title">Educación Primaria</T></h3>
                 <p><T k="lvl.pri.desc">Bases académicas sólidas, inglés intensivo y tecnología para aprender a pensar, crear y expresarse con confianza.</T></p>
@@ -282,8 +272,8 @@ export default function Home({ faqs, eventos, agendaDesdeIntranet, datos }: Home
             <div className="mosaic">
               <figure className="mosaic__a"><img src={ASSETS + '/real/inicial-edubotika-bloques.jpg'} alt="" width={960} height={1280} /><figcaption>Edubótika</figcaption></figure>
               <figure className="mosaic__b"><img src={ASSETS + '/real/taller-minichef.jpg'} alt="" width={1400} height={1348} /><figcaption>Minichef</figcaption></figure>
-              <figure className="mosaic__c"><img src={ASSETS + '/real/taller-creatividad-inicial.jpg'} alt="" width={1400} height={1348} /><figcaption><T k="ws.capCrea">Aprender haciendo</T></figcaption></figure>
-              <figure className="mosaic__d"><img src={ASSETS + '/real/taller-ballet.jpg'} alt="" width={1080} height={668} /><figcaption>Ballet</figcaption></figure>
+              <figure className="mosaic__c"><img src={ASSETS + '/real/taller-computo.jpg'} alt={lang === 'en' ? EN['ws.altComp'] : 'Alumnos en la sala de cómputo programando y armando robots'} width={1024} height={768} style={{ objectPosition: 'center 40%' }} /><figcaption><T k="ws.capComp">Cómputo</T></figcaption></figure>
+              <figure className="mosaic__d"><img src={ASSETS + '/real/taller-ballet.jpg'} alt="" width={1080} height={668} style={{ objectPosition: 'center 82%' }} /><figcaption>Ballet</figcaption></figure>
             </div>
           </div>
           <div className="ws" role="tabpanel" id="panel-pri" hidden={tab !== 'primaria'}>
@@ -425,14 +415,19 @@ export default function Home({ faqs, eventos, agendaDesdeIntranet, datos }: Home
       <section className="section" id="faq" aria-labelledby="faq-title">
         <div className="wrap faq">
           <div className="faq__intro">
-            <p className="kicker"><T k="faq.kicker">Preguntas frecuentes</T></p>
-            <h2 id="faq-title"><T k="faq.title">Lo que las familias nos preguntan</T></h2>
-            <p><T k="faq.sub">¿No encuentras tu respuesta? Escríbenos y te ayudamos.</T></p>
+            <div className="faq__copy">
+              <p className="kicker"><T k="faq.kicker">Preguntas frecuentes</T></p>
+              <h2 id="faq-title"><T k="faq.title">Lo que las familias nos preguntan</T></h2>
+              <p><T k="faq.sub">¿No encuentras tu respuesta? Escríbenos y te ayudamos.</T></p>
+            </div>
             <a className="btn btn--navy" href={'https://wa.me/' + datos.whatsapp} target="_blank" rel="noopener"><Icon id="i-whatsapp" /><T k="faq.cta">Preguntar por WhatsApp</T></a>
           </div>
           <div className="faq__list">
             {faqsVista.map((item, i) => (
-              <details key={i}><summary>{item.q}</summary><p>{item.a}</p></details>
+              <details key={i} className={`faq-item faq-item--${(i % 5) + 1}`}>
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
             ))}
           </div>
         </div>
