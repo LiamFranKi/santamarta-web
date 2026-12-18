@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState, type FormEvent } from 'react'
+import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { ASSETS, EN, JS } from './copy'
 import { T, usePropuesta } from './Frame'
 import { Icon } from './Icons'
@@ -9,6 +9,15 @@ import {
   type Comunicado, type EventoAgenda,
 } from './data'
 import type { FaqItem } from '@/lib/faqs'
+
+const GALERIA = [
+  { src: ASSETS + '/real/galeria/01-curiosidad.jpg', altEs: 'Alumno creando un globo terráqueo en clase', altEn: 'Student crafting a globe in class' },
+  { src: ASSETS + '/real/galeria/02-reconocidos.jpg', altEs: 'Docente reconociendo a un alumno con una medalla', altEn: 'Teacher recognising a student with a ribbon' },
+  { src: ASSETS + '/real/galeria/03-colegio-correcto.jpg', altEs: 'Alumno sonriendo en el tobogán del colegio', altEn: 'Student smiling on the school slide' },
+  { src: ASSETS + '/real/galeria/04-antes-de-escoger.jpg', altEs: 'Alumnos de Primaria con el uniforme de vestir', altEn: 'Primary students in the formal school uniform' },
+  { src: ASSETS + '/real/galeria/05-maestros-escuchan.jpg', altEs: 'Maestro acompañando de cerca a un estudiante', altEn: 'Teacher closely supporting a student' },
+  { src: ASSETS + '/real/galeria/06-parte-de-su-mundo.jpg', altEs: 'Alumnos sonriendo en el aula con materiales de arte', altEn: 'Students smiling in class with art materials' },
+] as const
 
 export type HomeProps = {
   faqs: FaqItem[]
@@ -39,6 +48,7 @@ export default function Home({ eventos, agendaDesdeIntranet, datos }: HomeProps)
   const [tab, setTab] = useState<'inicial' | 'primaria'>('inicial')
   const [note, setNote] = useState('')
   const [noteError, setNoteError] = useState(false)
+  const [lightbox, setLightbox] = useState<number | null>(null)
   const comunicados = COMUNICADOS_RESPALDO
   const noticias = NOTICIAS_RESPALDO
   const agenda = eventos.length ? eventos : EVENTOS_RESPALDO
@@ -51,6 +61,22 @@ export default function Home({ eventos, agendaDesdeIntranet, datos }: HomeProps)
     q: txt(item.pregunta, lang),
     a: txt(item.respuesta, lang),
   }))
+
+  useEffect(() => {
+    if (lightbox == null) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setLightbox(null)
+      if (event.key === 'ArrowRight') setLightbox((i) => (i == null ? i : (i + 1) % GALERIA.length))
+      if (event.key === 'ArrowLeft') setLightbox((i) => (i == null ? i : (i - 1 + GALERIA.length) % GALERIA.length))
+    }
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = prev
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [lightbox])
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -146,10 +172,6 @@ export default function Home({ eventos, agendaDesdeIntranet, datos }: HomeProps)
           </div>
           <figure className="about__media">
             <img src={ASSETS + '/real/nosotros-alumnos-aula.jpg'} alt={lang === 'en' ? EN['about.alt'] : 'Alumnos de Primaria con el buzo del colegio participando en clase frente a la pizarra digital'} width={819} height={1024} style={{ objectPosition: 'center 42%' }} />
-            <figcaption className="badge-float">
-              <span className="badge-float__icon"><Icon id="i-globe" /></span>
-              <span><b><T k="about.badge">Preparación Cambridge</T></b><small><T k="about.badgeSub">dentro del plan de inglés de Primaria</T></small></span>
-            </figcaption>
           </figure>
         </div>
         <div className="wrap">
@@ -192,7 +214,7 @@ export default function Home({ eventos, agendaDesdeIntranet, datos }: HomeProps)
               </div>
             </article>
             <article className="level level--pri" id="nivel-primaria">
-              <div className="level__media"><img src={ASSETS + '/real/primaria-aula.jpg'} alt={lang === 'en' ? EN['lvl.pri.alt'] : 'Alumnos de Primaria armando y explorando con bloques en el aula'} width={1024} height={935} style={{ objectPosition: 'center 45%' }} /><span className="level__age"><T k="lvl.pri.range">1.º a 6.º grado</T></span></div>
+              <div className="level__media"><img src={ASSETS + '/real/primaria-aula.jpg'} alt={lang === 'en' ? EN['lvl.pri.alt'] : 'Alumnos de Primaria con el uniforme de vestir sonriendo en el aula'} width={819} height={1024} style={{ objectPosition: 'center 28%' }} /><span className="level__age"><T k="lvl.pri.range">1.º a 6.º grado</T></span></div>
               <div className="level__body">
                 <h3><T k="lvl.pri.title">Educación Primaria</T></h3>
                 <p><T k="lvl.pri.desc">Bases académicas sólidas, inglés intensivo y tecnología para aprender a pensar, crear y expresarse con confianza.</T></p>
@@ -221,8 +243,54 @@ export default function Home({ eventos, agendaDesdeIntranet, datos }: HomeProps)
               <div className="srow" role="row"><span role="cell"><i className="dot dot--navy" /><T k="hours.r3">Primaria (1.º a 6.º)</T></span><span role="cell">7:20 – 7:35 a. m.</span><span role="cell"><b>2:20 p. m.</b></span></div>
             </div>
           </div>
+
+          <div className="gallery" id="galeria">
+            <div className="head head--center">
+              <p className="kicker"><T k="gallery.kicker">Vida en Santa Marta</T></p>
+              <h2><T k="gallery.title">Momentos que se viven en el colegio</T></h2>
+              <p className="gallery__lead"><T k="gallery.sub">Pasa el cursor o toca una foto para verla en grande.</T></p>
+            </div>
+            <div className="gallery__rail" role="list">
+              {GALERIA.map((foto, i) => (
+                <button
+                  key={foto.src}
+                  type="button"
+                  className="gallery__item"
+                  role="listitem"
+                  onClick={() => setLightbox(i)}
+                  aria-label={(lang === 'en' ? 'Open photo: ' : 'Abrir foto: ') + (lang === 'en' ? foto.altEn : foto.altEs)}
+                >
+                  <img src={foto.src} alt={lang === 'en' ? foto.altEn : foto.altEs} width={819} height={1024} loading="lazy" />
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
+
+      {lightbox != null ? (
+        <div className="lightbox" role="dialog" aria-modal="true" aria-label={lang === 'en' ? 'Photo gallery' : 'Galería de fotos'} onClick={() => setLightbox(null)}>
+          <button type="button" className="lightbox__close" aria-label={lang === 'en' ? 'Close' : 'Cerrar'} onClick={() => setLightbox(null)}>×</button>
+          <button
+            type="button"
+            className="lightbox__nav lightbox__nav--prev"
+            aria-label={lang === 'en' ? 'Previous photo' : 'Foto anterior'}
+            onClick={(e) => { e.stopPropagation(); setLightbox((lightbox - 1 + GALERIA.length) % GALERIA.length) }}
+          >‹</button>
+          <img
+            className="lightbox__img"
+            src={GALERIA[lightbox].src}
+            alt={lang === 'en' ? GALERIA[lightbox].altEn : GALERIA[lightbox].altEs}
+            onClick={(e) => e.stopPropagation()}
+          />
+          <button
+            type="button"
+            className="lightbox__nav lightbox__nav--next"
+            aria-label={lang === 'en' ? 'Next photo' : 'Foto siguiente'}
+            onClick={(e) => { e.stopPropagation(); setLightbox((lightbox + 1) % GALERIA.length) }}
+          >›</button>
+        </div>
+      ) : null}
 
       <section className="section english" id="ingles" aria-labelledby="eng-title">
         <div className="wrap english__in">
@@ -263,34 +331,56 @@ export default function Home({ eventos, agendaDesdeIntranet, datos }: HomeProps)
             <button role="tab" id="tab-pri" aria-selected={tab === 'primaria'} aria-controls="panel-pri" onClick={() => setTab('primaria')}><T k="lvl.pri.name">Primaria</T></button>
           </div>
           <div className="ws" role="tabpanel" id="panel-ini" hidden={tab !== 'inicial'}>
-            <div className="ws__grid ws__grid--list">
+            <div className="ws__grid ws__grid--row">
               <div className="wcard"><span className="t-navy"><Icon id="i-cpu" /></span><b>Edubótika</b><small><T k="ws.robot">Robótica y pensamiento lógico</T></small></div>
               <div className="wcard"><span className="t-red"><Icon id="i-star" /></span><b>Ballet</b><small><T k="ws.ballet">Postura, ritmo y expresión</T></small></div>
               <div className="wcard"><span className="t-green"><Icon id="i-shield" /></span><b>Taekwondo</b><small><T k="ws.tkd">Disciplina y coordinación</T></small></div>
               <div className="wcard"><span className="t-yellow"><Icon id="i-chef" /></span><b>Minichef</b><small><T k="ws.chef">Hábitos y alimentación sana</T></small></div>
             </div>
-            <div className="mosaic">
-              <figure className="mosaic__a"><img src={ASSETS + '/real/inicial-edubotika-bloques.jpg'} alt="" width={960} height={1280} /><figcaption>Edubótika</figcaption></figure>
-              <figure className="mosaic__b"><img src={ASSETS + '/real/taller-minichef.jpg'} alt="" width={1400} height={1348} /><figcaption>Minichef</figcaption></figure>
-              <figure className="mosaic__c"><img src={ASSETS + '/real/taller-computo.jpg'} alt={lang === 'en' ? EN['ws.altComp'] : 'Alumnos en la sala de cómputo programando y armando robots'} width={1024} height={768} style={{ objectPosition: 'center 40%' }} /><figcaption><T k="ws.capComp">Cómputo</T></figcaption></figure>
-              <figure className="mosaic__d"><img src={ASSETS + '/real/taller-ballet.jpg'} alt="" width={1080} height={668} style={{ objectPosition: 'center 82%' }} /><figcaption>Ballet</figcaption></figure>
+            <div className="mosaic mosaic--large mosaic--inicial">
+              <figure className="mosaic__a">
+                <img src={ASSETS + '/real/inicial-actividades.jpg'} alt={lang === 'en' ? 'Preschool children exploring learning games' : 'Niños de Inicial explorando juegos de aprendizaje'} width={819} height={1024} style={{ objectPosition: 'center 35%' }} />
+                <figcaption><T k="ws.capPlay">Exploración</T></figcaption>
+              </figure>
+              <figure className="mosaic__b">
+                <img src={ASSETS + '/real/taller-minichef.jpg'} alt={lang === 'en' ? 'Preschool Mini Chef workshop' : 'Niñas de Inicial en el taller Minichef'} width={1024} height={578} style={{ objectPosition: 'center 45%' }} />
+                <figcaption>Minichef</figcaption>
+              </figure>
+              <figure className="mosaic__c">
+                <img src={ASSETS + '/real/inicial-edubotika-bloques.jpg'} alt={lang === 'en' ? EN['ws.altIni'] : 'Niños de Inicial armando robots en Edubótika'} width={1024} height={768} style={{ objectPosition: 'center 40%' }} />
+                <figcaption>Edubótika</figcaption>
+              </figure>
+              <figure className="mosaic__d mosaic__d--fusion">
+                <img src={ASSETS + '/real/taller-computo.jpg'} alt={lang === 'en' ? EN['ws.altComp'] : 'Alumnos en la sala de cómputo programando y armando robots'} width={1600} height={700} style={{ objectPosition: 'center center' }} />
+                <figcaption><T k="ws.capComp">Cómputo</T></figcaption>
+              </figure>
             </div>
           </div>
           <div className="ws" role="tabpanel" id="panel-pri" hidden={tab !== 'primaria'}>
-            <div className="ws__grid">
+            <div className="ws__grid ws__grid--row ws__grid--pri">
               <div className="wcard"><span className="t-navy"><Icon id="i-cpu" /></span><b>Edubótika</b><small><T k="ws.robot">Robótica y pensamiento lógico</T></small></div>
               <div className="wcard"><span className="t-red"><Icon id="i-mic" /></span><b><T k="ws.sing">Canto</T></b><small><T k="ws.singS">Voz y confianza escénica</T></small></div>
               <div className="wcard"><span className="t-yellow"><Icon id="i-music" /></span><b><T k="ws.music">Música</T></b><small><T k="ws.musicS">Ritmo e instrumentos</T></small></div>
               <div className="wcard"><span className="t-green"><Icon id="i-monitor" /></span><b><T k="ws.comp">Computación</T></b><small><T k="ws.compS">Habilidades digitales</T></small></div>
-              <div className="wcard"><span className="t-navy"><Icon id="i-bulb" /></span><b><T k="ws.gk">Cultura general</T></b><small><T k="ws.gkS">Curiosidad por el mundo</T></small></div>
-              <div className="wcard"><span className="t-red"><Icon id="i-dance" /></span><b><T k="ws.dance">Baile contemporáneo</T></b><small><T k="ws.danceS">Movimiento y creatividad</T></small></div>
               <div className="wcard"><span className="t-yellow"><Icon id="i-users" /></span><b><T k="ws.speak">Oratoria</T></b><small><T k="ws.speakS">Hablar en público</T></small></div>
             </div>
-            <div className="mosaic">
-              <figure className="mosaic__a"><img src={ASSETS + '/real/taller-oratoria.jpg'} alt="" width={1050} height={1400} /><figcaption><T k="ws.capFair">Oratoria en la feria de ciencias</T></figcaption></figure>
-              <figure className="mosaic__b"><img src={ASSETS + '/real/taller-edubotika-primaria.jpg'} alt="" width={1349} height={1400} /><figcaption>Edubótika</figcaption></figure>
-              <figure className="mosaic__c"><img src={ASSETS + '/real/taller-ciencia.jpg'} alt="" width={1333} height={1400} /><figcaption><T k="ws.capLab">Ciencia</T></figcaption></figure>
-              <figure className="mosaic__d"><img src={ASSETS + '/real/primaria-robotica.jpg'} alt="" width={1200} height={1600} /><figcaption><T k="ws.capRobot">Feria de robótica</T></figcaption></figure>
+            <div className="mosaic mosaic--large mosaic--primaria">
+              <figure className="mosaic__a mosaic__a--ciencia">
+                <img src={ASSETS + '/real/primaria-ciencia.jpg'} alt={lang === 'en' ? 'Primary students learning anatomy in the science lab' : 'Alumnos de Primaria aprendiendo anatomía en el laboratorio'} width={430} height={433} />
+                <figcaption><T k="ws.capLab">Ciencia</T></figcaption>
+              </figure>
+              <figure className="mosaic__b">
+                <img src={ASSETS + '/real/primaria-danza.jpg'} alt={lang === 'en' ? 'Primary students in a folk dance rehearsal' : 'Alumnas de Primaria ensayando danza'} width={1024} height={576} style={{ objectPosition: 'center 40%' }} />
+                <figcaption><T k="ws.capDance">Danza</T></figcaption>
+              </figure>
+              <figure className="mosaic__c">
+                <img src={ASSETS + '/real/primaria-pizarra.jpg'} alt={lang === 'en' ? 'Primary student using the interactive whiteboard' : 'Alumna de Primaria en la pizarra interactiva'} width={451} height={502} style={{ objectPosition: 'center 40%' }} />
+                <figcaption><T k="ws.capBoard">Pizarra interactiva</T></figcaption>
+              </figure>
+              <figure className="mosaic__d">
+                <img src={ASSETS + '/real/primaria-deporte.jpg'} alt={lang === 'en' ? 'Primary students playing sports in the school court' : 'Alumnos de Primaria jugando deporte en la cancha'} width={1024} height={768} style={{ objectPosition: 'center 45%' }} />
+                <figcaption><T k="ws.capSport">Deporte</T></figcaption>
+              </figure>
             </div>
           </div>
         </div>
