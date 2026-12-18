@@ -55,10 +55,15 @@ export function prepararDatosSantaMarta(marca: MarcaPublica, contacto: ContactoI
   const correo = esRespaldoVanguard(contacto.correo, CONTACTO_WEB_RESPALDO.correo)
     ? RESPALDO.correo
     : contacto.correo
+  // La BD a veces guarda la IP:puerto del VPS; en la web pública siempre usamos el subdominio.
   const intranetGuardada = marca.intranetUrl.trim()
-  const intranetUrl = /vanguardschools/i.test(intranetGuardada)
-    ? 'https://intranet.santamartaschool.online/'
-    : intranetGuardada
+  const intranetUrl =
+    !intranetGuardada ||
+    /vanguardschools|89\.117\.52\.9|(?:^https?:\/\/[^/\s]+:8080\b)/i.test(intranetGuardada)
+      ? 'https://intranet.santamartaschool.online/'
+      : intranetGuardada.endsWith('/')
+        ? intranetGuardada
+        : `${intranetGuardada}/`
   const telefonos = numeros.map((d) => ({
     digitos: d,
     visible: visible(d),
